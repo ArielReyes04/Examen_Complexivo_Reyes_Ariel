@@ -1,0 +1,31 @@
+server:
+  port: 8080
+
+spring:
+  profiles:
+    active: dev
+
+logging:
+  level:
+    org.hibernate.SQL: debug
+    org.hibernate.type.descriptor.sql: trace
+
+# Configuración JWT
+# Configuración JWT
+app:
+  jwt:
+    secret: dHVDbGF2ZVNlY3JldGFEZUFsTWVub3MyNTZCaXRzUGFyYUhNQUNTSEEyNTZTZWd1cmlkYWQ=
+    access-token-expiration-ms: 900000
+    refresh-token-expiration-ms: 604800000
+
+spring.mail:
+  host: ${MAIL_HOST:smtp.gmail.com}
+  port: ${MAIL_PORT:587}
+  username: ${MAIL_USERNAME:arielreyes200304@gmail.com}
+  password: ${MAIL_PASSWORD:tsup xqqg qtap zvfo}
+  properties:
+    mail:
+      smtp:
+        auth: true
+        starttls:
+          enable: true
