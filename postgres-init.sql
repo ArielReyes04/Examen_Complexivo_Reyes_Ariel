@@ -1,0 +1,2 @@
+CREATE DATABASE usuarios;
+CREATE DATABASE reservas;

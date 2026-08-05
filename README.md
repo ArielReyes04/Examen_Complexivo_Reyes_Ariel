@@ -2,7 +2,43 @@
 
 Este documento contiene las instrucciones necesarias para levantar los entornos de Backend y Frontend del proyecto.
 
-## 3. Backend
+## 1. Despliegue Rápido con Docker (Recomendado)
+
+Puedes desplegar toda la arquitectura (bases de datos, microservicios y frontend) con un solo comando utilizando Docker Compose.
+
+### Requisitos previos
+- **Docker** y **Docker Compose** instalados en tu sistema.
+
+### Pasos de Despliegue
+1. Abre una terminal en la raíz del proyecto.
+2. Ejecuta el siguiente comando:
+   ```bash
+   docker-compose up --build -d
+   ```
+3. Espera unos segundos a que todos los servicios inicien (la primera vez tardará un poco más descargando las imágenes). 
+4. Accede a la aplicación web en tu navegador: [http://localhost:5173](http://localhost:5173)
+
+---
+
+## 2. Credenciales de Acceso (Usuarios de Prueba)
+
+El sistema (backend de usuarios) inicializa automáticamente dos usuarios para realizar pruebas:
+
+**Usuario Administrador:**
+- **Usuario:** `admin`
+- **Contraseña:** `admin123`
+
+**Usuario Cliente (Estándar):**
+- **Usuario:** `alreyes`
+- **Contraseña:** `user123`
+
+---
+
+## 3. Despliegue Manual (Sin Docker)
+
+Si prefieres no usar Docker, a continuación se detalla cómo levantar cada parte manualmente. *(Nota: Deberás tener instaladas tus propias bases de datos MySQL y PostgreSQL y actualizar los archivos `.env` respectivos).*
+
+### 3.1. Backend
 
 El backend se divide en tres microservicios distintos. Debes iniciar cada uno en terminales separadas.
 

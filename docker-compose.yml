@@ -1,0 +1,105 @@
+version: '3.8'
+
+services:
+  db_mysql:
+    image: mysql:8.0
+    container_name: db_mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: your_password
+      MYSQL_DATABASE: partidos_db
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  db_postgres:
+    image: postgres:15-alpine
+    container_name: db_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: your_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./postgres-init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  usuarios-service:
+    build:
+      context: ./3. Backend/usuarios
+    container_name: usuarios-service
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - DB_URL=jdbc:postgresql://db_postgres:5432/usuarios
+      - DB_USERNAME=postgres
+      - DB_PASSWORD=your_password
+      - MAIL_HOST=smtp.gmail.com
+      - MAIL_PORT=587
+      - MAIL_USERNAME=your_email@gmail.com
+      - MAIL_PASSWORD=your_app_password
+    depends_on:
+      - db_postgres
+
+  partidos-service:
+    build:
+      context: ./3. Backend/partidos
+    container_name: partidos-service
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      - DB_HOST=db_mysql
+      - DB_PORT=3306
+      - DB_USER=root
+      - DB_PASSWORD=your_password
+      - DB_NAME=partidos_db
+      - JWT_SECRET=dHVDbGF2ZVNlY3JldGFEZUFsTWVub3MyNTZCaXRzUGFyYUhNQUNTSEEyNTZTZWd1cmlkYWQ=
+      - AUTH_SERVICE_URL=http://usuarios-service:8080/api
+    depends_on:
+      - db_mysql
+      - usuarios-service
+
+  reservas-service:
+    build:
+      context: ./3. Backend/reservas
+    container_name: reservas-service
+    restart: always
+    ports:
+      - "3001:3001"
+    environment:
+      - DB_HOST=db_postgres
+      - DB_PORT=5432
+      - DB_USER=postgres
+      - DB_PASSWORD=your_password
+      - DB_NAME=reservas
+      - JWT_SECRET=dHVDbGF2ZVNlY3JldGFEZUFsTWVub3MyNTZCaXRzUGFyYUhNQUNTSEEyNTZTZWd1cmlkYWQ=
+      - EVENTOS_SERVICE_URL=http://partidos-service:3000
+      - PORT=3001
+    depends_on:
+      - db_postgres
+      - partidos-service
+
+  frontend:
+    build:
+      context: ./4. Frontend
+      args:
+        - VITE_API_URL=http://localhost:8080
+        - VITE_EVENTOS_API_URL=http://localhost:3000
+        - VITE_RESERVAS_API_URL=http://localhost:3001
+    container_name: frontend-service
+    restart: always
+    ports:
+      - "5173:80"
+    depends_on:
+      - usuarios-service
+      - partidos-service
+      - reservas-service
+
+volumes:
+  mysql_data:
+  postgres_data:
