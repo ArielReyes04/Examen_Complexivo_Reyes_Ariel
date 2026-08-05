@@ -26,10 +26,12 @@ public class EmailService {
                     "Saludos,\n" +
                     "El equipo de administración.");
 
+            System.out.println(">>> ENVIANDO CORREO A: " + to + " CON USUARIO: " + username);
             mailSender.send(message);
             log.info("Email de credenciales enviado a {}", to);
         } catch (Exception e) {
             log.error("Error al enviar el email de credenciales a {}: {}", to, e.getMessage());
+            e.printStackTrace();
             // No lanzamos la excepción para evitar bloquear la creación del usuario si falla el email
         }
     }

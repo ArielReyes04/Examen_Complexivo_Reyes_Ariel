@@ -4,6 +4,8 @@ server:
 spring:
   profiles:
     active: dev
+  config:
+    import: optional:file:.env
 
 logging:
   level:
@@ -21,8 +23,8 @@ app:
 spring.mail:
   host: ${MAIL_HOST:smtp.gmail.com}
   port: ${MAIL_PORT:587}
-  username: ${MAIL_USERNAME:arielreyes200304@gmail.com}
-  password: ${MAIL_PASSWORD:tsup xqqg qtap zvfo}
+  username: ${MAIL_USERNAME:email@gmail.com}
+  password: ${MAIL_PASSWORD:passwrod}
   properties:
     mail:
       smtp:

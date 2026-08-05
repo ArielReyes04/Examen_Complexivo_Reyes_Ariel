@@ -1,0 +1,1 @@
+El sistema usa ORM y seeder no se necesita importar sql a la BD directamente.
